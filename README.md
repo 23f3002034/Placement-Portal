@@ -1,11 +1,13 @@
 # Placement Portal App
-# Submitted by - Suhani Maheshwari (23f3002034)
+# Built by - Suhani Maheshwari
 
-This is a placement portal web application, submitted as part of my MAD-1 project requirement. It is an effort to help institutes manage student applications, companies and placement drives efficiently.
+This is a placement portal web application project. It has been built as an effort to help institutes manage student applications, companies and placement drives efficiently. Visit https://placement-portal-suhani-maheshwari.vercel.app to see this web app running.
 
-The application code is divided into three main sections:
-1. app.py
-2. templates
-3. application
+The application code is divided into four main sections:
+1. app.py - this is the main code which runs the app.
+2. templates - containing all the HTML templates.
+3. static - containing the CSS file used for styling the app.
+4. application - containing controllers.py (for defining API routes), database.py (for initializing database), models.py (for defining database entities like student, company, admin, etc.)
 
-To run the application, run app.py file or run the command, 'python app.py' in the terminal.
+To run the application on your local machine, clone this repository and run the 'app.py' file.
+You can also type 'python app.py' in the command line and press 'Enter' on the keyboard.
