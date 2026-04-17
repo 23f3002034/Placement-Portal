@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Portal - Your Career Gateway</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <header class="main-nav">
+        <div class="logo">Placement Portal App</div>
+        <nav class="nav-links">
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+    <main class="hero-main">
+        <div class="hero-text" style="max-width: 600px;">
+            <h1>Your <span class="gradient-text">Career Journey</span> Starts Here</h1>
+            <p>Connect with top companies, explore opportunities, and land your dream job. Our placement portal brings together the best talent and employers for a seamless hiring experience.</p>
+            
+            <div style="display: flex; gap: 20px;">
+                <a href="/login" class="btn-primary">Login</a>
+                <a href="/register" class="btn-secondary">Register</a>
+            </div>
+        </div>
+
+        <div class="hero-illustration" style="animation: fadeIn 1s ease-out;">
+            <div class="glass-card" style="width: 350px; text-align: center; padding: 50px 30px;">
+                <div class="status-icon spin-icon" style="margin-bottom: 25px;">💼</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Opportunities</h3>
+                <p style="font-size: 0.9rem; color: #c7d2fe;">Discover and apply for job opportunities, connect with recruiters, and advance your career.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

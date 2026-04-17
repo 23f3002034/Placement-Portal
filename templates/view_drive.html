@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Drive - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="padding: 40px 20px; display: block;">
+    <div class="background"></div>
+
+    <div class="container-centered" style="max-width: 900px;">
+        <div class="glass-card" style="padding: 40px; margin-bottom: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px;">
+                <div>
+                    <p style="color: #c7d2fe; font-size: 14px; margin-bottom: 5px;">{{ drive.company.name }}</p>
+                    <h2 style="font-size: 2rem;"><span class="gradient-text">{{ drive.job_title }}</span></h2>
+                </div>
+                <span class="status-badge" style="border: 1px solid #00d4ff;">{{ drive.status }}</span>
+            </div>
+
+            <div class="info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px;">
+                <div class="info-item" style="grid-column: span 2;">
+                    <label style="color: #7c3aed; font-size: 11px; text-transform: uppercase; font-weight: 700;">Job Description</label>
+                    <p style="color: #e0e7ff; line-height: 1.6;">{{ drive.job_description }}</p>
+                </div>
+                <div class="info-item">
+                    <label style="color: #7c3aed; font-size: 11px; text-transform: uppercase; font-weight: 700;">Eligibility</label>
+                    <p style="color: #e0e7ff;">{{ drive.eligibility }}</p>
+                </div>
+                <div class="info-item">
+                    <label style="color: #7c3aed; font-size: 11px; text-transform: uppercase; font-weight: 700;">Application Deadline</label>
+                    <p style="color: #e0e7ff;">{{ drive.deadline }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 30px; background: rgba(255, 255, 255, 0.03);">
+            <h3 style="color: #00d4ff; margin-bottom: 20px; font-size: 1.25rem;">Registered Applicants</h3>
+            {% for app in applications %}
+            <div class="list-row">
+                <span style="font-weight: 600; color: #fff;">{{ app.student.name }}</span>
+                <span style="font-size: 13px; color: #c7d2fe;">{{ app.status }}</span>
+            </div>
+            {% else %}
+            <p style="color: rgba(199, 210, 254, 0.5); font-style: italic; text-align: center; padding: 20px;">No applications received yet.</p>
+            {% endfor %}
+        </div>
+
+        <a href="/admin" style="display: block; text-align: center; margin-top: 30px; color: #c7d2fe; text-decoration: none; font-size: 14px;">
+            ← Return to Admin Dashboard
+        </a>
+    </div>
+</body>
+</html>

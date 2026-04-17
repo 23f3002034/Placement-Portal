@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Student - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="justify-content: center; align-items: center; padding: 20px;">
+    <div class="background"></div>
+
+    <div class="glass-card" style="max-width: 500px; width: 100%; text-align: center; padding: 50px 40px;">
+        <div class="avatar-box">🎓</div>
+        <span class="id-badge">Student ID: {{ student.id }}</span>
+        
+        <h2 style="font-size: 2rem; margin-bottom: 30px;"><span class="gradient-text">{{ student.name }}</span></h2>
+
+        <div class="info-row" style="border-left: 3px solid #7c3aed; margin-bottom: 35px;">
+            <div class="info-text">
+                <h4>Primary Email</h4>
+                <p style="font-size: 17px;">{{ student.email }}</p>
+            </div>
+        </div>
+        
+        <a href="/admin" style="display: block; text-align: center; margin-top: 25px; color: #c7d2fe; text-decoration: none; font-size: 14px;">
+            ← Return to Admin Dashboard
+        </a>
+    </div>
+</body>
+</html>

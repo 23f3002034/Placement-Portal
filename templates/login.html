@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <header class="main-nav">
+        <div class="logo">Placement Portal App</div>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; width: 100%;">
+        <div class="glass-card" style="max-width: 400px; width: 100%; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 30px;">User <span class="gradient-text">Login</span></h2>
+            
+            <form action="/login" method="post">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" name="password" required>
+                </div>
+
+                <input type="submit" value="Login" class="btn-primary" style="width: 100%; margin-top: 10px;">
+            </form>
+
+            <div style="margin-top: 25px; font-size: 14px; color: #c7d2fe;">
+                Don't have an account? <a href="/register" class="gradient-text" style="text-decoration: none; font-weight: 600;">Register here</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

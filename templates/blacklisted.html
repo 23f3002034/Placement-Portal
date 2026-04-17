@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="justify-content: center; align-items: center;">
+    <div class="background" style="background: linear-gradient(-45deg, #2a0000, #0d0d2b, #1a0033, #000000);"></div>
+
+    <div class="glass-card restricted-card" style="max-width: 550px; width: 90%; text-align: center;">
+        <div class="warning-icon">🚫</div>
+        <h1>Access <span class="alert-text">Restricted</span></h1>
+        <p style="color: #c7d2fe; margin-bottom: 40px; line-height: 1.6;">
+            Your account has been blacklisted due to a policy violation or administrative decision. 
+            You no longer have access to the placement portal.
+        </p>
+        
+        <div class="btn-group">
+            <a href="/contact" class="btn-primary btn-danger">Contact Admin</a>
+            <a href="/login" class="btn-secondary">Return to Login</a>
+        </div>
+    </div>
+</body>
+</html>

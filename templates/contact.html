@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Admin - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <header>
+        <div class="logo">Placement Portal App</div>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+        </nav>
+    </header>
+
+    <main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+        <div style="width: 100%; max-width: 500px; padding: 20px;">
+            <h1 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem;">Contact <span class="gradient-text">Admin</span></h1>
+            
+            <div class="glass-card" style="text-align: center;">
+                <div class="avatar-box">🤖</div>
+                <h2 style="margin-bottom: 5px;">Portal Administrator</h2>
+                <p style="color: #c7d2fe; font-size: 14px; margin-bottom: 25px;">Support & System Queries</p>
+
+                <div class="info-row">
+                    <div class="icon-sm">✉</div>
+                    <div class="info-text">
+                        <h4>Email Address</h4>
+                        <p>example@placementportal.com</p>
+                    </div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="icon-sm">📍</div>
+                    <div class="info-text">
+                        <h4>Location</h4>
+                        <p>IIT Madras</p>
+                    </div>
+                </div>
+            </div>
+        <div style="margin-top: 50px; text-align: center;">
+            <a href="/" class="btn-primary">← Back to Home</a>
+        </div>
+        </div>
+    </main>
+</body>
+</html>

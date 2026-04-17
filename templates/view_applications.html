@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drive Applications - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <main style="padding: 60px 20px; max-width: 1200px; margin: 0 auto; width: 100%;">
+        <header style="text-align: center; margin-bottom: 40px;">
+            <h2 style="font-size: 2.5rem;">Drive: <span class="gradient-text">{{ drive.job_title }}</span></h2>
+        </header>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Candidate Name</th>
+                        <th>Current Status</th>
+                        <th>Recruitment Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td>#{{ app.id }}</td>
+                        <td style="font-weight: 600; color: white;">{{ app.student.name }}</td>
+                        <td><span class="status-pill">{{ app.status }}</span></td>
+                        <td>
+                            <div class="action-links">
+                                <a href="/company/update_status/{{ app.id }}/Shortlisted" class="link-shortlist">Shortlist</a>
+                                <a href="/company/update_status/{{ app.id }}/Selected" class="link-select">Select</a>
+                                <a href="/company/update_status/{{ app.id }}/Rejected" class="link-reject">Reject</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/company" style="display: block; text-align: center; margin-top: 40px; color: #c7d2fe; text-decoration: none; font-size: 14px;">
+            ← Back to Company Dashboard
+        </a>
+    </main>
+</body>
+</html>

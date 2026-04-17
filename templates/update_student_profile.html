@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <div class="container-centered">
+        <h2 style="margin-bottom: 20px;"><span class="gradient-text">Academic</span> Profile</h2>
+        
+        <div class="info-display-grid">
+            <div class="info-item">
+                <label>Student Name</label>
+                <span>{{ student.name }}</span>
+            </div>
+            <div class="info-item">
+                <label>Email</label>
+                <span>{{ student.email }}</span>
+            </div>
+            <div class="info-item">
+                <label>Department</label>
+                <span>{{ student.department }}</span>
+            </div>
+            <div class="info-item">
+                <label>Resume Link</label>
+                <span>{{ student.resume }}</span>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2 style="margin-bottom: 25px;">Update <span class="gradient-text">Your Details</span></h2>
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Update Name</label>
+                        <input id="name" type="text" name="name" placeholder="Update your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Update Password</label>
+                        <input id="password" type="password" name="password" placeholder="••••••••">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="email">Email ID</label>
+                        <input id="email" type="email" name="email" placeholder="student@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input id="department" type="text" name="department" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="resume">Resume (Cloud Link)</label>
+                        <input id="resume" type="text" name="resume" placeholder="Drive Link">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="about">About Me</label>
+                        <input id="about" type="text" name="about" placeholder="Tell us about your skills and interests">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Save Profile Changes</button>
+            </form>
+        </div>
+
+        <a href="/student" style="display: block; text-align: center; margin-top: 25px; color: #c7d2fe; text-decoration: none; font-size: 14px;">
+            ← Return to Student Dashboard
+        </a>
+    </div>
+</body>
+</html>

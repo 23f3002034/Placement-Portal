@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav class="main-nav">
+        <div class="welcome-msg">Welcome, <span class="gradient-text">{{ company.name }}</span></div>
+        <div class="nav-actions">
+            <a href="/update_company_profile" class="btn-outline">Update Profile</a>
+        </div>
+    </nav>
+
+    <main style="padding: 40px 50px; width: 100%; max-width: 1300px;">
+        <h2 style="margin-bottom: 30px;">Company <span class="gradient-text">Dashboard</span></h2>
+
+        <h3 style="border-left: 4px solid #00d4ff; padding-left: 15px; margin-bottom: 20px;">Your Placement Drives</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Job Title</th>
+                        <th>Eligibility</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for drive in drives %}
+                    <tr>
+                        <td>#{{ drive.id }}</td>
+                        <td style="color: white; font-weight: 600;">{{ drive.job_title }}</td>
+                        <td>{{ drive.eligibility }}</td>
+                        <td>{{ drive.deadline }}</td>
+                        <td><span class="status-badge">{{ drive.status }}</span></td>
+                        <td>
+                            <a href="/company/applications/{{ drive.id }}" class="btn-primary" style="padding: 6px 15px; font-size: 12px;">View Applications</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-actions">
+            <a href="/company/create_drive" class="btn-primary">+ Create New Placement Drive</a>
+            <a href="/logout" class="logout-btn" style="margin-top: 0;">Logout</a>
+        </div>
+    </main>
+</body>
+</html>

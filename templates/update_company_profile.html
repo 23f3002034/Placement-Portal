@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <div class="container-centered">
+        <h2 style="margin-bottom: 20px;"><span class="gradient-text">Current</span> Profile</h2>
+        <div class="info-display-grid">
+            <div class="info-item">
+                <label>Company Name</label>
+                <span>{{ company.name }}</span>
+            </div>
+            <div class="info-item">
+                <label>Email</label>
+                <span>{{ company.email }}</span>
+            </div>
+            <div class="info-item">
+                <label>HR Contact</label>
+                <span>{{ company.hr_contact }}</span>
+            </div>
+            <div class="info-item">
+                <label>Website</label>
+                <span>{{ company.website }}</span>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2 style="margin-bottom: 25px;">Update <span class="gradient-text">Company Details</span></h2>
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Update Name</label>
+                        <input id="name" type="text" name="name" placeholder="Update company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Update Password</label>
+                        <input id="password" type="password" name="password" placeholder="••••••••">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" name="email" placeholder="new.email@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="website">Company Website</label>
+                        <input id="website" type="text" name="website" placeholder="https://">
+                    </div>
+                    <div class="form-group">
+                        <label for="hr_contact">HR Contact</label>
+                        <input id="hr_contact" type="tel" name="hr_contact" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Save Profile Changes</button>
+            </form>
+        </div>
+
+        <a href="/company" style="display: block; text-align: center; margin-top: 25px; color: #c7d2fe; text-decoration: none; font-size: 14px;">
+            ← Return to Company Dashboard
+        </a>
+    </div>
+</body>
+</html>

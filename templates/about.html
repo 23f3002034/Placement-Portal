@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <header>
+        <div class="logo">Placement Portal App</div>
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+
+    <main style="padding: 60px 20px; max-width: 1200px; text-align: center;">
+        <div class="section-header">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">About this <span class="gradient-text">App</span></h1>
+            <p style="color: #c7d2fe; line-height: 1.8; max-width: 800px; margin: 0 auto;">
+                The Placement Portal is a centralized ecosystem designed to bridge the gap between ambitious students, prestigious institutes, and industry-leading companies.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="card">
+                <span class="card-icon">🎓</span>
+                <h3>Students</h3>
+                <p>Build your professional profile, upload resumes, and apply to top-tier job openings with real-time status tracking.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🏢</span>
+                <h3>Companies</h3>
+                <p>Identify the best talent, manage recruitment drives, and communicate directly with candidates via a unified dashboard.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🏛️</span>
+                <h3>Institutes</h3>
+                <p>Monitor placement statistics, manage drive schedules, and facilitate the growth of your student community.</p>
+            </div>
+        </div>
+
+        <div class="info-list-box" style="text-align: left;">
+            <h3 class="gradient-text">Why Choose Us?</h3>
+            <ul>
+                <li>Real-time Application Tracking</li>
+                <li>Centralized Admin Dashboard</li>
+                <li>Seamless Profile Management</li>
+                <li>Instant Placement Drive Creation</li>
+                <li>Inbuilt Approval and Blacklisting Mechanism</li>
+                <li>Easy-to-Use Interface</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <a href="/" class="btn-primary">← Back to Home</a>
+        </div>
+    </main>
+</body>
+</html>

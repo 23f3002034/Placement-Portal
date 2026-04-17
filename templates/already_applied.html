@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Already Applied - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="justify-content: center; align-items: center;">
+    <div class="background"></div>
+
+    <div class="glass-card alert-card">
+        <div class="icon-circle">📝</div>
+        <h1>Application <span class="gradient-text">Received!</span></h1>
+        <p style="color: #c7d2fe; margin-bottom: 40px; line-height: 1.6;">
+            You have already submitted an application for this role. You can track your status directly from your dashboard.
+        </p>
+        
+        <a href="/student" class="btn-primary">Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav class="main-nav">
+        <div class="logo">Welcome Admin!</div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <form action="/admin/search" method="get" class="search-bar">
+                <input type="search" name="query" placeholder="Search Portal...">
+                <button type="submit" class="btn-primary" style="padding: 8px 15px; font-size: 14px;">Search</button>
+            </form>
+        </div>
+    </nav>
+
+    <main style="padding: 40px 50px; width: 100%; max-width: 1400px;">
+        <h3 style="border-left: 4px solid #00d4ff; padding-left: 15px; margin-bottom: 20px;">Overview</h3>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Students</h4>
+                <p>{{ total_students }}</p>
+            </div>
+            <div class="stat-card">
+                <h4>Total Companies</h4>
+                <p>{{ total_companies }}</p>
+            </div>
+            <div class="stat-card">
+                <h4>Placement Drives</h4>
+                <p>{{ total_drives }}</p>
+            </div>
+            <div class="stat-card">
+                <h4>Applications</h4>
+                <p>{{ total_applications }}</p>
+            </div>
+        </div>
+
+        <h3>Company Applications</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for company in companies %}
+                    <tr>
+                        <td>{{ company.id }}</td>
+                        <td>{{ company.name }}</td>
+                        <td>{{ company.status if company.status != 'Not Blacklisted' else company.approval_status }}</td>
+                        <td>
+                            <a href="/admin/company/view/{{ company.id }}">View</a> | 
+                            {% if company.approval_status == 'Pending' %}
+                                <a href="/admin/company/approve/{{ company.id }}">Approve</a> | 
+                                <a href="/admin/company/reject/{{ company.id }}">Reject</a>
+                            {% elif company.status == "Not Blacklisted" %}
+                                <a href="/admin/company/blacklist/{{ company.id }}">Blacklist</a>
+                            {% else %}
+                                <a href="/admin/company/unblacklist/{{ company.id }}">Restore</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Registered Students</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.status }}</td>
+                        <td>
+                            <a href="/admin/student/view/{{ student.id }}">View</a> | 
+                            {% if student.status == 'Not Blacklisted' %}
+                                <a href="/admin/student/blacklist/{{ student.id }}">Blacklist</a>
+                            {% else %}
+                                <a href="/admin/student/unblacklist/{{ student.id }}">Restore</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Placement Drives</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for drive in drives %}
+                    <tr>
+                        <td>{{ drive.id }}</td>
+                        <td>{{ drive.company.name }}</td>
+                        <td>{{ drive.job_title }}</td>
+                        <td>{{ drive.status }}</td>
+                        <td>
+                            <a href="/admin/drive/view/{{ drive.id }}">View</a> | 
+                            {% if drive.status == 'Pending' %}
+                                <a href="/admin/drive/approve/{{ drive.id }}">Approve</a>
+                            {% else %}
+                                <a href="/admin/drive/close/{{ drive.id }}">Close</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Already Registered - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="justify-content: center; align-items: center;">
+    <div class="background"></div>
+
+    <div class="glass-card info-card">
+        <div class="icon-box">✉</div>
+        <h1>Email <span class="gradient-text">Already Exists</span></h1>
+        <p style="color: #c7d2fe; margin-bottom: 40px; line-height: 1.6;">
+            This email address is already linked to an account in our portal. 
+            Please try a different email or log in to your existing account.
+        </p>
+        
+        <div class="btn-group">
+            <a href="/register" class="btn-primary">Try Another Email</a>
+            <a href="/login" class="btn-secondary">Login Instead</a>
+        </div>
+    </div>
+</body>
+</html>

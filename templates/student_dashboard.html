@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Placement Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav class="main-nav">
+        <div class="welcome-msg" style="font-size: 20px; font-weight: 600;">
+            Welcome, <span class="gradient-text">{{ student.name }} !</span>
+        </div>
+        <div class="nav-links">
+            <a href="/update_student_profile" class="btn-outline">Update Profile</a>
+        </div>
+    </nav>
+
+    <main style="padding: 40px 50px; width: 100%; max-width: 1400px;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Student <span class="gradient-text">Dashboard</span></h2>
+        
+        <h3 class="section-title">Available Placement Drives</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company</th>
+                        <th>Job Title</th>
+                        <th>Eligibility</th>
+                        <th>Deadline</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for drive in drives %}
+                    <tr>
+                        <td>#{{ drive.id }}</td>
+                        <td style="color: white; font-weight: 600;">{{ drive.company.name }}</td>
+                        <td>{{ drive.job_title }}</td>
+                        <td>{{ drive.eligibility }}</td>
+                        <td>{{ drive.deadline }}</td>
+                        <td>
+                            <a href="/apply/{{ drive.id }}" class="btn-primary" style="padding: 8px 18px; font-size: 12px;">Apply Now</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="section-title">Your Applications</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Job Title</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td style="color: white; font-weight: 600;">{{ app.drive.company.name }}</td>
+                        <td>{{ app.drive.job_title }}</td>
+                        <td><span class="status-tag">{{ app.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+    </main>
+</body>
+</html>
