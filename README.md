@@ -16,9 +16,9 @@ The application code is divided into four main sections:
 | **Flask** | Core backend web framework |
 | **SQLAlchemy** | Object Relational Mapper (ORM) for database interactions |
 | **Jinja2** | Template engine for rendering dynamic HTML pages |
-| **Flask-Login** | User authentication and secure session management |
+| **Flask-Login** | User authentication and session management |
 | **SQLite** | Lightweight local database for storing user data |
-| **HTML5 / CSS3** | Frontend structure and responsive styling |
+| **HTML & CSS** | User interface and frontend styling |
 | **YAML** | Documentation of created API endpoints |
 
 To run the application on your local machine, clone this repository and run the 'app.py' file.
