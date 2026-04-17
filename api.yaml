@@ -1,0 +1,79 @@
+endpoints:
+
+  - path: "/"
+    description: Redirects users to the login page.
+
+  - path: "/login"
+    description: Handles user login for admin, students, and companies.
+
+  - path: "/register"
+    description: Allows new students or companies to create an account.
+
+  - path: "/admin"
+    description: Displays the admin dashboard.
+
+  - path: "/admin/company/approve/<int:company_id>"
+    description: Allows the admin to approve a pending company registration.
+
+  - path: "/admin/company/reject/<int:company_id>"
+    description: Allows the admin to reject a company registration request.
+
+  - path: "/admin/company/blacklist/<int:company_id>"
+    description: Allows the admin to blacklist a company from the platform.
+
+  - path: "/admin/company/unblacklist/<int:company_id>"
+    description: Allows the admin to remove a company from the blacklist.
+
+  - path: "/admin/company/view/<int:company_id>"
+    description: Allows the admin to view company information.
+
+  - path: "/admin/student/view/<int:student_id>"
+    description: Allows the admin to view student information.
+
+  - path: "/admin/student/blacklist/<int:student_id>"
+    description: Allows the admin to blacklist a student account.
+
+  - path: "/admin/student/unblacklist/<int:student_id>"
+    description: Allows the admin to remove a student from the blacklist.
+
+  - path: "/admin/drive/approve/<int:drive_id>"
+    description: Allows the admin to approve a placement drive created by a company.
+
+  - path: "/admin/drive/reject/<int:drive_id>"
+    description: Allows the admin to reject a placement drive requcreated by a company.
+
+  - path: "/admin/drive/view/<int:drive_id>"
+    description: Displays details of a placement drive.
+
+  - path: "/admin/drive/close/<int:drive_id>"
+    description: Allows the admin to close an active placement drive.
+
+  - path: "/admin/search"
+    description: Allows the admin to search for students, companies, or drives.
+
+  - path: "/company"
+    description: Displays the company dashboard.
+
+  - path: "/company/create_drive"
+    description: Allows a company to create a new placement drive.
+
+  - path: "/company/applications/<int:drive_id>"
+    description: Allows a company to view all student applications for a placement drive.
+
+  - path: "/company/update_status/<int:app_id>/<status>"
+    description: Allows a company to update the status of a student's application.
+
+  - path: "/student"
+    description: Displays the student dashboard.
+
+  - path: "/apply/<int:drive_id>"
+    description: Allows a student to apply for a placement drive.
+
+  - path: "/update_student_profile"
+    description: Allows a student to update student profile details.
+
+  - path: "/update_company_profile"
+    description: Allows a company to update company profile information.
+
+  - path: "/logout"
+    description: Logs out the current user and clears the session.
