@@ -22,7 +22,7 @@ The application code is divided into four main sections:
 | **YAML** | Documentation of created API endpoints |
 
 To run the application on your local machine, clone this repository and run the 'app.py' file.
-You can also type 'python app.py' in the command line and press 'Enter' on the keyboard.
+You can also enter 'python app.py' in the command line.
 
 ## How to test the app?
 - Register using some fictitious student and company names.
