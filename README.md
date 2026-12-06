@@ -1,7 +1,7 @@
 # Placement Portal App
 # Built by - Suhani Maheshwari
 
-This is a placement portal web application project. It has been built as an effort to help institutes manage student applications, companies and placement drives efficiently. Visit https://placement-portal-suhani-maheshwari.vercel.app to see this web app running.
+This is a placement portal web application project. It has been built as an effort to help institutes manage student applications, companies and placement drives efficiently. Visit https://web-placement-portal.vercel.app to see this web app running.
 
 The application code is divided into four main sections:
 1. app.py - this is the main code which runs the app.
